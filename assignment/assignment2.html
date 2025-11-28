@@ -1,0 +1,143 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Expense Tracker</title>
+
+    
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            background: #eef2f3;
+            padding: 20px;
+        }
+
+        .container {
+            max-width: 600px;
+            margin: auto;
+            background: white;
+            padding: 20px;
+            border-radius: 10px;
+        }
+
+        form input, form select, form button {
+            width: 100%;
+            padding: 10px;
+            margin: 10px 0;
+        }
+
+        ul {
+            list-style: none;
+            padding: 0;
+        }
+
+        li {
+            background: #f0f0f0;
+            padding: 8px;
+            margin-bottom: 8px;
+            border-radius: 5px;
+        }
+    </style>
+
+</head>
+<body>
+
+    <h1>Expense Tracker</h1>
+
+    <div class="container">
+
+    
+        <form id="expenseForm">
+            <input type="text" id="title" placeholder="Expense Title">
+            <input type="number" id="amount" placeholder="Amount">
+            <select id="category">
+                <option value="">Select Category</option>
+                <option value="Food">Food</option>
+                <option value="Travel">Travel</option>
+                <option value="Shopping">Shopping</option>
+                <option value="Bills">Bills</option>
+            </select>
+            <button type="submit">Add Expense</button>
+        </form>
+
+        <h2>Expenses</h2>
+        <ul id="expenseList"></ul>
+
+        <h2>Category-wise Expense Chart</h2>
+        <canvas id="expenseChart"></canvas>
+    </div>
+
+    <script>
+        const form = document.getElementById("expenseForm");
+        const expenseList = document.getElementById("expenseList");
+
+        let expenses = [];
+
+    
+        let chartData = {
+            labels: ["Food", "Travel", "Shopping", "Bills"],
+            values: [0, 0, 0, 0]
+        };
+
+        
+        const ctx = document.getElementById("expenseChart").getContext("2d");
+        let myChart = new Chart(ctx, {
+            type: "bar",
+            data: {
+                labels: chartData.labels,
+                datasets: [{
+                    label: "Expenses",
+                    data: chartData.values,
+                    backgroundColor: ["red", "blue", "green", "purple"]
+                }]
+            }
+        });
+
+        
+        form.addEventListener("submit", (e) => {
+            e.preventDefault();
+
+            const title = document.getElementById("title").value.trim();
+            const amount = Number(document.getElementById("amount").value);
+            const category = document.getElementById("category").value;
+
+            
+            if (!title) return alert("Title cannot be empty!");
+            if (!amount || amount <= 0) return alert("Enter a valid amount!");
+            if (!category) return alert("Select a category!");
+
+            const expense = { title, amount, category };
+
+            
+            expenses = [...expenses, expense];
+
+            updateExpenseList();
+            updateChart(category, amount);
+
+            form.reset();
+        });
+
+        const updateExpenseList = () => {
+            expenseList.innerHTML = "";
+
+            expenses.forEach(({ title, amount, category }) => {
+                const li = document.createElement("li");
+                li.textContent = `${title} - ₹${amount} (${category})`;
+                expenseList.appendChild(li);
+            });
+        };
+
+        const updateChart = (category, amount) => {
+            const index = chartData.labels.indexOf(category);
+            chartData.values[index] += amount;
+
+            myChart.data.datasets[0].data = chartData.values;
+            myChart.update();
+        };
+    </script>
+
+</body>
+</html>

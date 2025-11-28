@@ -1,0 +1,112 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>Todo List</title>
+
+<style>
+    body {
+        font-family: Arial, sans-serif;
+        background: #f2f2f2;
+        padding: 40px;
+        display: flex;
+        justify-content: center;
+    }
+
+    .todo-container {
+        background: #fff;
+        padding: 25px;
+        border-radius: 10px;
+        width: 350px;
+        box-shadow: 0 0 10px rgba(0,0,0,0.1);
+    }
+
+    h2 {
+        text-align: center;
+    }
+
+    #taskInput {
+        width: 100%;
+        padding: 10px;
+        border-radius: 5px;
+        border: 1px solid #ccc;
+    }
+
+    #addBtn {
+        width: 100%;
+        margin-top: 10px;
+        padding: 10px;
+        background: #4CAF50;
+        border: none;
+        color: white;
+        border-radius: 5px;
+        cursor: pointer;
+    }
+
+    #addBtn:hover {
+        background: #45a049;
+    }
+
+    ul {
+        margin-top: 20px;
+        padding: 0;
+    }
+
+    li {
+        list-style: none;
+        background: #fafafa;
+        padding: 10px;
+        margin-bottom: 8px;
+        border-radius: 5px;
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        border-left: 5px solid #4CAF50;
+    }
+
+    .delete {
+        background: red;
+        color: white;
+        border: none;
+        padding: 5px 7px;
+        border-radius: 4px;
+        cursor: pointer;
+    }
+</style>
+</head>
+
+<body>
+
+<div class="todo-container">
+    <h2>To-Do List</h2>
+
+    <input id="taskInput" type="text" placeholder="Enter a task" />
+    <button id="addBtn">Add Task</button>
+
+    <ul id="taskList"></ul>
+</div>
+
+<script>
+    const input = document.getElementById("taskInput");
+    const addBtn = document.getElementById("addBtn");
+    const taskList = document.getElementById("taskList");
+
+    addBtn.addEventListener("click", function () {
+        const task = input.value.trim();
+        if (task === "") return;
+
+        const li = document.createElement("li");
+        li.innerHTML = `${task} <button class="delete">X</button>`;
+
+        li.querySelector(".delete").addEventListener("click", () => {
+            li.remove();
+        });
+
+        taskList.appendChild(li);
+        input.value = "";
+    });
+</script>
+
+</body>
+</html>
