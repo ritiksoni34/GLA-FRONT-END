@@ -1,0 +1,179 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>Week 5 — JS Basics & Arrays</title>
+  <style>
+    body { font-family: Arial, sans-serif; margin: 20px; background:#f7fafc; color:#111; }
+    h1,h2 { margin: 10px 0; }
+    .card { background: #fff; padding: 16px; border-radius:8px; box-shadow: 0 4px 12px rgba(0,0,0,0.06); margin-bottom:16px; }
+    button{ padding:8px 12px; border-radius:6px; border:none; cursor:pointer; background:#2563eb; color:white; }
+    button.secondary{ background:#0ea5a4; }
+    pre { background:#0f172a; color:#e6eef8; padding:12px; border-radius:6px; overflow:auto; }
+    input[type="number"]{ padding:8px; border-radius:6px; border:1px solid #ccc; width:120px; }
+    label{ display:inline-block; margin-right:8px; }
+  </style>
+</head>
+<body>
+
+  <h1>Week 5 — Introduction to JavaScript & Arrays</h1>
+
+  <!-- TASK 12: prompt(), alert(), document.write() -->
+  <div class="card" id="task12">
+    <h2>Task 12 — Welcome Message</h2>
+    <p>Click below to enter your name. We'll show an alert welcome, and open a new window that we write into using <code>document.write()</code> (safe — won't overwrite this page).</p>
+    <button id="btnWelcome">Enter Name & Show Welcome</button>
+    <div id="welcomeResult" style="margin-top:12px;"></div>
+  </div>
+
+  <!-- TASK 13: Eligibility Checker -->
+  <div class="card" id="task13">
+    <h2>Task 13 — Eligibility Checker (age ≥ 18)</h2>
+
+    <div style="margin-bottom:12px;">
+      <label for="ageInput">Enter age:</label>
+      <input id="ageInput" type="number" min="0" value="18">
+      <button id="btnCheck">Check (if-else)</button>
+      <button id="btnCheckTernary" class="secondary">Check (ternary)</button>
+    </div>
+
+    <div id="eligibilityResult"></div>
+  </div>
+
+  <!-- TASK 14: Array methods -->
+  <div class="card" id="task14">
+    <h2>Task 14 — Array Methods (map, filter, reduce, forEach)</h2>
+    <p>Open the examples and try them — results appear below.</p>
+
+    <div style="margin-bottom:12px;">
+      <button id="btnMap">map() — Uppercase movie titles</button>
+      <button id="btnFilter" class="secondary">filter() — Numbers ≥ 50</button>
+      <button id="btnReduce">reduce() — Sum of numbers</button>
+      <button id="btnForEach" class="secondary">forEach() — Show list items</button>
+    </div>
+
+    <div>
+      <strong>Sample movie array:</strong>
+      <pre id="sampleMovies">["Inception","Interstellar","3 Idiots","Bahubali"]</pre>
+      <strong>Sample numbers array:</strong>
+      <pre id="sampleNumbers">[10, 55, 30, 80, 42, 100]</pre>
+    </div>
+
+    <h3>Results:</h3>
+    <pre id="arrayResults">(click a button to run an example)</pre>
+  </div>
+
+<script>
+  // ---------- Task 12: Welcome ----------
+  document.getElementById('btnWelcome').addEventListener('click', function(){
+    // prompt
+    const name = prompt('Enter your name:','Anurag');
+    if(name === null){ // user pressed cancel
+      document.getElementById('welcomeResult').innerText = 'You cancelled the prompt.';
+      return;
+    }
+
+    // alert
+    alert('Welcome, ' + name + '! You are now logged in.');
+
+    // safe use of document.write(): write into a new window so we don't overwrite the current page
+    const w = window.open('', '_blank', 'width=500,height=300');
+    // Compose HTML to write
+    const html = `
+      <!doctype html>
+      <html>
+        <head><meta charset="utf-8"><title>Welcome</title></head>
+        <body style="font-family:Arial,sans-serif;padding:20px;">
+          <h2>Hello, ${escapeHtml(name)}!</h2>
+          <p>Welcome to Week 5 JS practice. This content was written with <code>document.write()</code> into a new window.</p>
+          <p><small>Close this window and use the original page for more exercises.</small></p>
+        </body>
+      </html>
+    `;
+    // Use document.write in the new window
+    w.document.write(html);
+    w.document.close();
+
+    // Also show a small inline message
+    document.getElementById('welcomeResult').innerHTML = '<em>Welcome message shown in a new window.</em>';
+  });
+
+  // small helper to avoid XSS when writing user-provided text into doc
+  function escapeHtml(str){
+    if(!str) return '';
+    return String(str)
+      .replace(/&/g, '&amp;')
+      .replace(/</g, '&lt;')
+      .replace(/>/g, '&gt;')
+      .replace(/"/g, '&quot;')
+      .replace(/'/g, '&#039;');
+  }
+
+  // ---------- Task 13: Eligibility Checker ----------
+  const ageInput = document.getElementById('ageInput');
+  const eligibilityResult = document.getElementById('eligibilityResult');
+
+  document.getElementById('btnCheck').addEventListener('click', function(){
+    const age = Number(ageInput.value);
+    // if-else approach
+    let message;
+    if(Number.isNaN(age) || age < 0){
+      message = 'Please enter a valid non-negative number for age.';
+    } else if(age >= 18){
+      message = 'You are eligible (age >= 18).';
+    } else {
+      message = 'You are NOT eligible (age < 18).';
+    }
+    eligibilityResult.innerHTML = '<strong>(if-else)</strong> ' + message;
+  });
+
+  document.getElementById('btnCheckTernary').addEventListener('click', function(){
+    const age = Number(ageInput.value);
+    // ternary operator approach (with validation)
+    const message = (Number.isNaN(age) || age < 0)
+      ? 'Please enter a valid non-negative number for age.'
+      : (age >= 18 ? 'You are eligible (ternary).' : 'You are NOT eligible (ternary).');
+    eligibilityResult.innerHTML = '<strong>(ternary)</strong> ' + message;
+  });
+
+  // ---------- Task 14: Array Methods ----------
+  const sampleMovies = ["Inception","Interstellar","3 Idiots","Bahubali"];
+  const sampleNumbers = [10,55,30,80,42,100];
+  const arrayResults = document.getElementById('arrayResults');
+
+  document.getElementById('btnMap').addEventListener('click', function(){
+    // map: create a new array with uppercase titles
+    const upper = sampleMovies.map(title => title.toUpperCase());
+    arrayResults.textContent = 'map() result — Uppercase titles:\\n' + JSON.stringify(upper, null, 2);
+  });
+
+  document.getElementById('btnFilter').addEventListener('click', function(){
+    // filter: numbers >= 50
+    const big = sampleNumbers.filter(n => n >= 50);
+    arrayResults.textContent = 'filter() result — numbers >= 50:\\n' + JSON.stringify(big, null, 2);
+  });
+
+  document.getElementById('btnReduce').addEventListener('click', function(){
+    // reduce: sum of numbers
+    const sum = sampleNumbers.reduce((acc, cur) => acc + cur, 0);
+    arrayResults.textContent = 'reduce() result — sum of numbers:\\n' + sum;
+  });
+
+  document.getElementById('btnForEach').addEventListener('click', function(){
+    // forEach: build a string with list of movies
+    let text = 'forEach() result — movies list:\\n';
+    sampleMovies.forEach((m, i) => {
+      text += (i+1) + '. ' + m + '\\n';
+    });
+    arrayResults.textContent = text;
+  });
+
+  // Optional: Show examples also in console for immediate debugging
+  console.log('Sample movies:', sampleMovies);
+  console.log('Sample numbers:', sampleNumbers);
+
+</script>
+
+</body>
+</html>

@@ -1,0 +1,149 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Week 6 - DOM, Events & Validation</title>
+
+  <style>
+    body { font-family: Arial; padding: 20px; background: #f0f4f9; }
+    .card { background: #fff; padding: 16px; border-radius: 8px; margin-bottom: 16px; box-shadow: 0 4px 10px rgba(0,0,0,0.1); }
+    button { padding: 8px 12px; border: none; background: #2563eb; color: white; border-radius: 6px; cursor: pointer; }
+    button.secondary { background: #0ea5e9; }
+    input { padding: 8px; border-radius: 6px; border: 1px solid #ccc; width: 250px; margin-top: 6px; }
+    .error { color: red; font-size: 14px; }
+  </style>
+</head>
+<body>
+
+<h1>Week 6 — DOM Manipulation, Events & Validation</h1>
+
+<!-- TASK 15 : DOM Manipulation -->
+<div class="card">
+  <h2>Task 15 — DOM Manipulation</h2>
+
+  <p id="textPara">This text will change!</p>
+  <button id="btnChangeText">Change Text</button>
+  <button id="btnColor" class="secondary">Change Color</button>
+  <button id="btnHide">Hide Text</button>
+  <button id="btnShow" class="secondary">Show Text</button>
+</div>
+
+<!-- TASK 16 : Events -->
+<div class="card">
+  <h2>Task 16 — Event Handling</h2>
+
+  <button id="clickBtn">Click Me</button>
+  <p id="clickResult"></p>
+
+  <br><br>
+
+  <input type="text" id="nameInput" placeholder="Type something..." />
+  <p id="typedText"></p>
+</div>
+
+<!-- TASK 17 : Form Validation -->
+<div class="card">
+  <h2>Task 17 — Form Validation</h2>
+
+  <form id="myForm">
+    <label>Name:</label><br>
+    <input type="text" id="name"><br>
+    <span class="error" id="nameError"></span><br><br>
+
+    <label>Email:</label><br>
+    <input type="text" id="email"><br>
+    <span class="error" id="emailError"></span><br><br>
+
+    <label>Password:</label><br>
+    <input type="password" id="password"><br>
+    <span class="error" id="passError"></span><br><br>
+
+    <button type="submit">Submit</button>
+  </form>
+
+  <p id="formSuccess" style="color: green; font-weight: bold;"></p>
+</div>
+
+
+<script>
+// ------------------------------------
+// TASK 15: DOM MANIPULATION
+// ------------------------------------
+
+document.getElementById("btnChangeText").addEventListener("click", function () {
+  document.getElementById("textPara").innerText = "The text has been updated using DOM!";
+});
+
+document.getElementById("btnColor").addEventListener("click", function () {
+  document.getElementById("textPara").style.color = "blue";
+});
+
+document.getElementById("btnHide").addEventListener("click", function () {
+  document.getElementById("textPara").style.display = "none";
+});
+
+document.getElementById("btnShow").addEventListener("click", function () {
+  document.getElementById("textPara").style.display = "block";
+});
+
+
+// ------------------------------------
+// TASK 16: EVENT HANDLING
+// ------------------------------------
+
+document.getElementById("clickBtn").addEventListener("click", function () {
+  document.getElementById("clickResult").innerText = "Button clicked!";
+});
+
+document.getElementById("nameInput").addEventListener("keyup", function () {
+  document.getElementById("typedText").innerText =
+    "You typed: " + this.value;
+});
+
+
+// ------------------------------------
+// TASK 17: FORM VALIDATION
+// ------------------------------------
+
+document.getElementById("myForm").addEventListener("submit", function (e) {
+  e.preventDefault(); // stop form from submitting
+
+  let name = document.getElementById("name").value.trim();
+  let email = document.getElementById("email").value.trim();
+  let password = document.getElementById("password").value.trim();
+
+  let valid = true;
+
+  // Clear previous errors
+  document.getElementById("nameError").innerText = "";
+  document.getElementById("emailError").innerText = "";
+  document.getElementById("passError").innerText = "";
+  document.getElementById("formSuccess").innerText = "";
+
+  // Name validation
+  if (name.length < 3) {
+    document.getElementById("nameError").innerText = "Name must be at least 3 characters.";
+    valid = false;
+  }
+
+  // Email validation
+  if (!email.includes("@") || !email.includes(".")) {
+    document.getElementById("emailError").innerText = "Enter a valid email.";
+    valid = false;
+  }
+
+  // Password validation
+  if (password.length < 6) {
+    document.getElementById("passError").innerText = "Password must be 6+ characters.";
+    valid = false;
+  }
+
+  if (valid) {
+    document.getElementById("formSuccess").innerText = "Form submitted successfully!";
+  }
+});
+</script>
+
+</body>
+</html>

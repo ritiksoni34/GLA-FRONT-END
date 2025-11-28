@@ -1,0 +1,111 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Week 9 - Advanced DOM Apps</title>
+
+<style>
+  body { font-family: Arial; background: #f0f4f8; padding: 20px; }
+  .card { background: white; padding: 16px; margin-bottom: 20px; border-radius: 10px; box-shadow: 0 4px 12px rgba(0,0,0,0.1); }
+  button { margin: 2px; padding: 6px 10px; border: none; border-radius: 6px; cursor: pointer; background:#2563eb; color:white; }
+  input[type="text"]{ padding:6px; width:250px; border-radius:6px; border:1px solid #ccc; }
+  ul { list-style:none; padding:0; }
+  li { padding:8px; margin-bottom:6px; background:#e2e8f0; border-radius:6px; display:flex; align-items:center; justify-content:space-between; }
+  li.completed { text-decoration: line-through; background:#d1fae5; }
+  #chessboard { margin-top:10px; display:grid; grid-template-columns: repeat(8,50px); grid-template-rows: repeat(8,50px); }
+  .cell { width:50px; height:50px; }
+</style>
+</head>
+<body>
+
+<h1>Week 9 — Advanced DOM Applications</h1>
+
+<!-- TASK 22: Advanced To-Do List -->
+<div class="card">
+  <h2>Task 22 — Feature-rich To-Do List</h2>
+  <input type="text" id="todoInput" placeholder="Add a new task">
+  <button id="addBtn">Add</button>
+  <ul id="todoList"></ul>
+</div>
+
+<!-- TASK 23: Chessboard Generator -->
+<div class="card">
+  <h2>Task 23 — Chessboard Generator</h2>
+  <button id="generateChess">Generate Chessboard</button>
+  <div id="chessboard"></div>
+</div>
+
+<script>
+// --------------------------
+// TASK 22: To-Do List
+// --------------------------
+const todoInput = document.getElementById('todoInput');
+const addBtn = document.getElementById('addBtn');
+const todoList = document.getElementById('todoList');
+
+function createTodoItem(text){
+  const li = document.createElement('li');
+
+  const span = document.createElement('span');
+  span.innerText = text;
+
+  const checkbox = document.createElement('input');
+  checkbox.type = 'checkbox';
+  checkbox.style.marginRight = '6px';
+  checkbox.addEventListener('change', () => {
+    if(checkbox.checked) li.classList.add('completed');
+    else li.classList.remove('completed');
+  });
+
+  const upBtn = document.createElement('button'); upBtn.innerText = '↑';
+  upBtn.addEventListener('click', () => {
+    if(li.previousElementSibling) todoList.insertBefore(li, li.previousElementSibling);
+  });
+
+  const downBtn = document.createElement('button'); downBtn.innerText = '↓';
+  downBtn.addEventListener('click', () => {
+    if(li.nextElementSibling) todoList.insertBefore(li.nextElementSibling, li);
+  });
+
+  const delBtn = document.createElement('button'); delBtn.innerText = '❌';
+  delBtn.addEventListener('click', () => li.remove());
+
+  const div = document.createElement('div');
+  div.append(upBtn, downBtn, delBtn);
+
+  li.prepend(checkbox);
+  li.append(span);
+  li.append(div);
+
+  todoList.appendChild(li);
+}
+
+addBtn.addEventListener('click', () => {
+  const text = todoInput.value.trim();
+  if(text !== '') {
+    createTodoItem(text);
+    todoInput.value = '';
+  }
+});
+
+// --------------------------
+// TASK 23: Chessboard Generator
+// --------------------------
+document.getElementById('generateChess').addEventListener('click', () => {
+  const board = document.getElementById('chessboard');
+  board.innerHTML = '';
+  for(let i=0;i<8;i++){
+    for(let j=0;j<8;j++){
+      const cell = document.createElement('div');
+      cell.classList.add('cell');
+      // alternate colors
+      cell.style.backgroundColor = (i+j)%2 ===0 ? '#f3f4f6' : '#111827';
+      board.appendChild(cell);
+    }
+  }
+});
+</script>
+
+</body>
+</html>

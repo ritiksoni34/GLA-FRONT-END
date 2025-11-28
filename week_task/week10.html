@@ -1,0 +1,69 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Week 10 - API Project</title>
+
+<style>
+  body { font-family: Arial; background: #f0f4f8; padding: 20px; }
+  .card { background: white; padding: 16px; margin-bottom: 20px; border-radius: 10px; box-shadow: 0 4px 12px rgba(0,0,0,0.1); }
+  input { padding: 8px; border-radius: 6px; border: 1px solid #ccc; width: 250px; }
+  button { padding: 8px 12px; margin-left: 6px; border:none; border-radius:6px; cursor:pointer; background:#2563eb; color:white; }
+  ul { list-style:none; padding:0; margin-top:10px; }
+  li { background:#e2e8f0; margin-bottom:6px; padding:8px; border-radius:6px; }
+  a { color: #1d4ed8; text-decoration:none; }
+</style>
+</head>
+<body>
+
+<h1>Week 10 — API & Capstone Project</h1>
+
+<div class="card">
+  <h2>Country University Search</h2>
+  <input type="text" id="countryInput" placeholder="Enter country name">
+  <button id="searchBtn">Search</button>
+  <p id="loading" style="display:none;">Fetching universities... ⏳</p>
+  <ul id="uniList"></ul>
+</div>
+
+<script>
+// ---------------------------------------
+// TASK 24: Fetch API for universities
+// ---------------------------------------
+const searchBtn = document.getElementById('searchBtn');
+const countryInput = document.getElementById('countryInput');
+const uniList = document.getElementById('uniList');
+const loading = document.getElementById('loading');
+
+searchBtn.addEventListener('click', async () => {
+  const country = countryInput.value.trim();
+  if(country === '') return alert('Please enter a country name');
+
+  uniList.innerHTML = '';
+  loading.style.display = 'block';
+
+  try {
+    const response = await fetch(`http://universities.hipolabs.com/search?country=${country}`);
+    const data = await response.json();
+
+    if(data.length === 0){
+      uniList.innerHTML = '<li>No universities found.</li>';
+    } else {
+      data.forEach(u => {
+        const li = document.createElement('li');
+        li.innerHTML = `<strong>${u.name}</strong><br>Website: <a href="${u.web_pages[0]}" target="_blank">${u.web_pages[0]}</a><br>State/Province: ${u['state-province'] || 'N/A'}`;
+        uniList.appendChild(li);
+      });
+    }
+  } catch (err) {
+    uniList.innerHTML = '<li>Error fetching data. Try again.</li>';
+    console.error(err);
+  } finally {
+    loading.style.display = 'none';
+  }
+});
+</script>
+
+</body>
+</html>

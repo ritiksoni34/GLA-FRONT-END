@@ -1,0 +1,143 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Week 7 - Gallery & Async JS</title>
+
+  <style>
+    body {
+      font-family: Arial;
+      background: #eef3f8;
+      padding: 20px;
+    }
+
+    .card {
+      background: #fff;
+      padding: 16px;
+      border-radius: 10px;
+      margin-bottom: 20px;
+      box-shadow: 0 4px 10px rgba(0,0,0,0.1);
+    }
+
+    .gallery {
+      display: flex;
+      gap: 10px;
+      margin-top: 10px;
+    }
+
+    .thumb {
+      width: 80px;
+      height: 80px;
+      cursor: pointer;
+      border-radius: 8px;
+      border: 2px solid transparent;
+    }
+
+    .thumb:hover {
+      border: 2px solid #2563eb;
+    }
+
+    #mainImg {
+      width: 320px;
+      height: 200px;
+      border-radius: 10px;
+      margin-bottom: 15px;
+      object-fit: cover;
+    }
+
+    button {
+      padding: 8px 12px;
+      border: none;
+      background: #2563eb;
+      color: white;
+      border-radius: 6px;
+      cursor: pointer;
+    }
+
+    #dataBox {
+      margin-top: 10px;
+      padding: 10px;
+      background: #f1f5f9;
+      border-left: 4px solid #2563eb;
+      border-radius: 6px;
+      display: none;
+    }
+  </style>
+</head>
+<body>
+
+<h1>Week 7 — Event Handling, Gallery & Async JavaScript</h1>
+
+<!-- TASK 17: GALLERY -->
+<div class="card">
+  <h2>Task 17 — Image Gallery</h2>
+
+  <img id="mainImg" src="https://picsum.photos/id/237/320/200" alt="Main Image">
+
+  <div class="gallery" id="galleryBox">
+    <img src="https://picsum.photos/id/237/80/80" class="thumb">
+    <img src="https://picsum.photos/id/238/80/80" class="thumb">
+    <img src="https://picsum.photos/id/239/80/80" class="thumb">
+    <img src="https://picsum.photos/id/240/80/80" class="thumb">
+  </div>
+</div>
+
+
+<!-- TASK 18: ASYNC JS (setTimeout + Promise) -->
+<div class="card">
+  <h2>Task 18 — Async JavaScript Simulation</h2>
+
+  <button id="fetchBtn">Fetch Data</button>
+  <p id="loading" style="display:none;">Loading data... Please wait ⏳</p>
+
+  <div id="dataBox"></div>
+</div>
+
+<script>
+// --------------------------------------------------
+// TASK 17 — IMAGE GALLERY with EVENT DELEGATION
+// --------------------------------------------------
+
+document.getElementById("galleryBox").addEventListener("click", function(event) {
+  if (event.target.classList.contains("thumb")) {
+    document.getElementById("mainImg").src = event.target.src.replace("/80/80", "/320/200");
+  }
+});
+
+// --------------------------------------------------
+// TASK 18 — ASYNC SIMULATION (Promise + setTimeout)
+// --------------------------------------------------
+
+function fetchData() {
+  return new Promise((resolve) => {
+    setTimeout(() => {
+      resolve({
+        id: 101,
+        name: "Anurag Yadav",
+        course: "Web Development",
+        message: "Data fetched successfully!"
+      });
+    }, 2000);
+  });
+}
+
+document.getElementById("fetchBtn").addEventListener("click", async function() {
+  document.getElementById("loading").style.display = "block";
+  document.getElementById("dataBox").style.display = "none";
+
+  const result = await fetchData();
+
+  document.getElementById("loading").style.display = "none";
+  document.getElementById("dataBox").style.display = "block";
+  document.getElementById("dataBox").innerHTML = `
+    <strong>ID:</strong> ${result.id} <br>
+    <strong>Name:</strong> ${result.name} <br>
+    <strong>Course:</strong> ${result.course} <br>
+    <strong>Message:</strong> ${result.message}
+  `;
+});
+</script>
+
+</body>
+</html>

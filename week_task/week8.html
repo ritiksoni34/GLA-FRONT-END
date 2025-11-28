@@ -1,0 +1,150 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Week 8 - jQuery Interactivity</title>
+
+  <!-- jQuery CDN -->
+  <script src="https://code.jquery.com/jquery-3.6.0.min.js"></script>
+
+  <style>
+    body {
+      font-family: Arial;
+      padding: 20px;
+      background: #eef2f7;
+    }
+
+    .card {
+      background: #fff;
+      padding: 16px;
+      margin-bottom: 20px;
+      border-radius: 10px;
+      box-shadow: 0 4px 10px rgba(0,0,0,0.1);
+    }
+
+    .faq-question {
+      padding: 10px;
+      background: #2563eb;
+      color: white;
+      cursor: pointer;
+      border-radius: 6px;
+      margin-bottom: 5px;
+    }
+
+    .faq-answer {
+      display: none;
+      padding: 10px;
+      background: #f0f4f9;
+      border-left: 4px solid #2563eb;
+      margin-bottom: 10px;
+      border-radius: 6px;
+    }
+
+    button {
+      padding: 8px 12px;
+      border: none;
+      background: #2563eb;
+      color: white;
+      border-radius: 6px;
+      cursor: pointer;
+    }
+
+    #loginBox {
+      width: 280px;
+      margin-top: 10px;
+      padding: 15px;
+      background: white;
+      display: none;
+      border-radius: 10px;
+      box-shadow: 0 4px 10px rgba(0,0,0,0.1);
+    }
+
+    input {
+      width: 100%;
+      margin-top: 8px;
+      padding: 8px;
+      border: 1px solid #ccc;
+      border-radius: 6px;
+    }
+  </style>
+</head>
+<body>
+
+<h1>Week 8 — jQuery Interactivity & Effects</h1>
+
+<!-- TASK 19: FAQ Section -->
+<div class="card">
+  <h2>Task 19 — FAQ with slideToggle()</h2>
+
+  <div class="faq">
+    <div class="faq-question">What is Web Development?</div>
+    <div class="faq-answer">Web development is building websites and web apps.</div>
+
+    <div class="faq-question">What is JavaScript?</div>
+    <div class="faq-answer">JavaScript enables interactivity on websites.</div>
+
+    <div class="faq-question">What is Frontend?</div>
+    <div class="faq-answer">Frontend is the part of the website users see and interact with.</div>
+  </div>
+</div>
+
+<!-- TASK 20: Dynamic CSS -->
+<div class="card">
+  <h2>Task 20 — Dynamic Styling using .css()</h2>
+
+  <button id="styleBtn">Apply Styling</button>
+  <p id="styledText">Click the button to apply dynamic CSS.</p>
+</div>
+
+<!-- TASK 21: Login Form with Fade Animation -->
+<div class="card">
+  <h2>Task 21 — Login Form (fadeIn & fadeOut)</h2>
+
+  <button id="showLogin">Show Login</button>
+  <button id="hideLogin" style="background:#dc2626;">Hide Login</button>
+
+  <div id="loginBox">
+    <h3>Login</h3>
+    <input type="text" placeholder="Email">
+    <input type="password" placeholder="Password">
+    <button style="width:100%; margin-top:10px;">Login</button>
+  </div>
+</div>
+
+
+<script>
+// --------------------------------------------------------------
+// TASK 19 — FAQ (slideToggle)
+// --------------------------------------------------------------
+$(".faq-question").click(function () {
+  $(this).next(".faq-answer").slideToggle(300);
+});
+
+// --------------------------------------------------------------
+// TASK 20 — Dynamic Styling using .css()
+// --------------------------------------------------------------
+$("#styleBtn").click(function () {
+  $("#styledText").css({
+    "color": "blue",
+    "font-size": "22px",
+    "background": "#dbeafe",
+    "padding": "10px",
+    "border-radius": "6px"
+  });
+});
+
+// --------------------------------------------------------------
+// TASK 21 — fadeIn / fadeOut Login Form
+// --------------------------------------------------------------
+$("#showLogin").click(function () {
+  $("#loginBox").fadeIn(500);
+});
+
+$("#hideLogin").click(function () {
+  $("#loginBox").fadeOut(500);
+});
+</script>
+
+</body>
+</html>

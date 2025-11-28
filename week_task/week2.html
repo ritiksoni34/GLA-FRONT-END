@@ -1,0 +1,154 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Week 2 - CSS Selectors & Styling</title>
+
+    <style>
+        /* ----------------------------
+           ELEMENT SELECTOR
+        ----------------------------- */
+        body {
+            font-family: Arial, sans-serif;
+            background-color: #f4f4f4; /* HEX */
+            margin: 20px;
+        }
+
+        h1 {
+            color: rgb(34, 34, 34); /* RGB */
+            text-align: center;
+        }
+
+        p {
+            color: hsl(210, 20%, 25%); /* HSL */
+            line-height: 1.6;
+        }
+
+        /* ----------------------------
+           CLASS SELECTOR
+        ----------------------------- */
+        .highlight {
+            background-color: rgba(255, 200, 0, 0.3); /* RGBA */
+            padding: 10px;
+            border-left: 4px solid #ffb300; /* HEX */
+        }
+
+        /* ----------------------------
+           ID SELECTOR
+        ----------------------------- */
+        #company-name {
+            color: #0055ff;
+            font-weight: bold;
+            font-size: 22px;
+        }
+
+        /* ----------------------------
+           ATTRIBUTE SELECTOR
+        ----------------------------- */
+        a[target="_blank"] {
+            color: #e6005c;
+            text-decoration: none;
+            font-weight: bold;
+        }
+
+        a[target="_blank"]:hover {
+            text-decoration: underline;
+        }
+
+        /* ----------------------------
+           PSEUDO-CLASS SELECTOR
+        ----------------------------- */
+        .team-member:hover {
+            background-color: #d1e0ff;
+            cursor: pointer;
+            transform: scale(1.02);
+            transition: 0.3s;
+        }
+
+        /* ----------------------------
+           PSEUDO-ELEMENT SELECTOR
+        ----------------------------- */
+        .about-section p::first-letter {
+            font-size: 200%;
+            color: #ff6600;
+            font-weight: bold;
+        }
+
+        /* ----------------------------
+           MOVIES LIST
+        ----------------------------- */
+        ul.movies li {
+            padding: 5px;
+            margin: 3px;
+            background-color: rgba(0, 0, 0, 0.05);
+        }
+
+        /* favorite movie */
+        .favorite {
+            background-color: #ffe066;
+            font-weight: bold;
+            border-left: 5px solid #ff8800;
+        }
+
+        /* ----------------------------
+           CITIES LIST (RANDOM CUSTOM CSS)
+        ----------------------------- */
+        ol.cities li {
+            font-size: 18px;
+            padding: 4px;
+            margin: 4px 0;
+            border-radius: 6px;
+            background: linear-gradient(45deg, #d9f1ff, #ffd9d9);
+            border-left: 4px solid #0080ff;
+        }
+    </style>
+</head>
+<body>
+
+    <h1>About Us Page</h1>
+
+    <p id="company-name">Awesome Web Solutions Pvt. Ltd.</p>
+
+    <div class="about-section">
+        <p>
+            We are a leading tech company working on modern web technologies. Our goal is to build products that help people and businesses grow.
+        </p>
+
+        <p class="highlight">
+            Our values include integrity, innovation, and customer satisfaction.
+        </p>
+
+        <p class="team-member">
+            Meet our team of passionate developers and designers.
+        </p>
+
+        <p>
+            Visit our portfolio here: 
+            <a href="https://example.com" target="_blank">Open Portfolio</a>
+        </p>
+    </div>
+
+    <hr>
+
+    <h2>🎬 Unordered List of Movies</h2>
+    <ul class="movies">
+        <li>Inception</li>
+        <li class="favorite">Interstellar (Favorite)</li>
+        <li>3 Idiots</li>
+        <li>Bahubali</li>
+    </ul>
+
+    <hr>
+
+    <h2>🌆 Ordered List of Cities</h2>
+    <ol class="cities">
+        <li>Delhi</li>
+        <li>Mumbai</li>
+        <li>Jaipur</li>
+        <li>Varanasi</li>
+        <li>Lucknow</li>
+    </ol>
+
+</body>
+</html>
